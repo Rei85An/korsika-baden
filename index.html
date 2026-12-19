@@ -1993,7 +1993,8 @@ Object.keys(LBL).forEach(function(cat){var sec=document.getElementById(cat);if(!
  bar.innerHTML='<button type="button" class="gcbtn om ownadd">+ '+LBL[cat]+' hinzufügen</button>'+
   '<form class="c ownform" hidden><b>Neuer Eintrag: '+LBL[cat]+'</b>'+
   '<label>Name<input name="n" required placeholder="z. B. Camping Bella Vista"></label>'+
-  '<label>Position<input name="p" placeholder="Koordinaten oder Google-Maps-Link mit Koordinaten"></label>'+
+  '<div class="b"><button type="button" class="gcbtn gm ownpaste">📋 Aus Google Maps einfügen</button><button type="button" class="gcbtn gm ownfind">🔎 Über Namen suchen</button></div><p class="t">In Google Maps beim Ort auf Teilen tippen, dann „Kopieren“, dann hier „Einfügen“.</p><div class="ownhits"></div>'+
+  '<label>Position<input name="p" placeholder="Koordinaten, Google-Maps-Link oder geteilter Text"></label>'+
   '<button type="button" class="gcbtn gm ownloc">📍 Aktuellen Standort verwenden</button><span class="t ownlocmsg"></span>'+
   '<label>Notiz<textarea name="t" rows="3" placeholder="Was ist dort besonders?"></textarea></label>'+
   '<div class="b"><button type="submit" class="gcbtn om">Speichern</button><button type="button" class="gcbtn gm ownx">Abbrechen</button></div></form>';
@@ -2002,12 +2003,31 @@ Object.keys(LBL).forEach(function(cat){var sec=document.getElementById(cat);if(!
  var wrap=document.createElement('div');wrap.className='ownlist';
  if(empty)empty.insertAdjacentElement('afterend',wrap);else sec.appendChild(wrap);
  var form=bar.querySelector('form'),edit=null;
- bar.querySelector('.ownadd').onclick=function(){edit=null;form.reset();form.hidden=false;form.querySelector('input').focus()};
+ bar.querySelector('.ownadd').onclick=function(){edit=null;form.reset();bar.querySelector('.ownhits').innerHTML='';delete form.dataset.url;form.hidden=false;form.querySelector('input').focus()};
  bar.querySelector('.ownx').onclick=function(){form.hidden=true};
  bar.querySelector('.ownloc').onclick=function(){var m=bar.querySelector('.ownlocmsg');if(!navigator.geolocation){m.textContent='Standort nicht verfügbar.';return}m.textContent=' Suche Standort …';
   navigator.geolocation.getCurrentPosition(function(p){form.p.value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6);m.textContent=' ✓ ±'+Math.round(p.coords.accuracy)+' m'},function(e){m.textContent=' Kein Standort ('+e.message+'). Ortungsdienste für Safari erlauben.'},{enableHighAccuracy:true,timeout:20000})};
- form.onsubmit=function(ev){ev.preventDefault();var ll=parseLL(form.p.value);if(!ll){alert('Position nicht erkannt. Bitte Koordinaten wie 42.1234, 9.1234 eingeben oder den Standort-Knopf nutzen. Google-Kurzlinks (maps.app.goo.gl) enthalten keine Koordinaten.');return}
-  var o=edit||{id:(cat==='camping'?'cmp-':'')+'own-'+Date.now(),cat:cat,added:today()};o.name=form.n.value.trim();o.note=form.t.value.trim();o.lat=ll[0];o.lon=ll[1];
+ var hits=bar.querySelector('.ownhits');
+ function setLL(la,lo,lbl){form.p.value=la.toFixed(6)+', '+lo.toFixed(6);hits.innerHTML='<p class="t">✓ '+esc(lbl||'Position übernommen')+'</p>'}
+ function find(q){hits.innerHTML='<p class="t">Suche „'+esc(q)+'“ …</p>';
+  var u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=de&countrycodes=fr&viewbox=8.5,43.05,9.6,41.33&bounded=1&q='+encodeURIComponent(q);
+  fetch(u).then(function(r){return r.json()}).then(function(a){if(!a.length&&/camping/i.test(q))return fetch(u.replace(encodeURIComponent(q),encodeURIComponent(q.replace(/camping/ig,'').trim()))).then(function(r){return r.json()});return a}).then(function(a){if(a.length)return a;return fetch('https://photon.komoot.io/api/?limit=5&lang=de&bbox=8.5,41.33,9.6,43.05&q='+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(j){return(j.features||[]).map(function(f){var p=f.properties||{};return{lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],display_name:[p.name,p.street,p.city||p.county].filter(Boolean).join(', ')}})}).catch(function(){return[]})}).then(function(a){
+   if(!a.length){hits.innerHTML='<p class="t">Nichts gefunden. Namen kürzer schreiben (z. B. „Chez Bartho Corte“) oder Koordinaten eintragen.</p>';return}
+   if(a.length===1){setLL(+a[0].lat,+a[0].lon,a[0].display_name);return}
+   hits.innerHTML='<p class="t">Bitte auswählen:</p>'+a.map(function(x,i){return'<button type="button" class="gcbtn gm ownhit" data-i="'+i+'" style="display:block;width:100%;text-align:left;margin:4px 0;font-size:14px">'+esc(x.display_name)+'</button>'}).join('');
+   [].slice.call(hits.querySelectorAll('.ownhit')).forEach(function(b){b.onclick=function(){var x=a[+b.dataset.i];setLL(+x.lat,+x.lon,x.display_name)}})})
+  .catch(function(){hits.innerHTML='<p class="t">Suche braucht Internet. Später nochmal versuchen oder Koordinaten eintragen.</p>'})}
+ function take(txt){txt=String(txt||'').trim();if(!txt)return;var ll=parseLL(txt);var url=(txt.match(/https?:\/\/\S+/)||[''])[0];
+  var name=txt.replace(/https?:\/\/\S+/g,'').split('\n').map(function(x){return x.trim()}).filter(Boolean)[0]||'';
+  if(name&&!form.n.value.trim())form.n.value=name.replace(/\s*[·|]\s*.*$/,'').slice(0,80);
+  if(url)form.dataset.url=url;
+  if(ll){setLL(ll[0],ll[1],'Koordinaten aus dem Link übernommen');return}
+  if(form.n.value.trim())find(form.n.value.trim());else{form.p.value='';hits.innerHTML='<p class="t">Der Link enthält keine Koordinaten. Bitte oben den Namen eintragen und „Über Namen suchen“ tippen.</p>';form.n.focus()}}
+ bar.querySelector('.ownpaste').onclick=function(){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(take).catch(function(){hits.innerHTML='<p class="t">Kein Zugriff auf die Zwischenablage. Bitte den Text ins Feld „Position“ einfügen.</p>';form.p.focus()});else{hits.innerHTML='<p class="t">Bitte den kopierten Text ins Feld „Position“ einfügen.</p>';form.p.focus()}};
+ bar.querySelector('.ownfind').onclick=function(){var q=form.n.value.trim();if(!q){form.n.focus();return}find(q)};
+ form.p.addEventListener('paste',function(){setTimeout(function(){if(!parseLL(form.p.value)||/goo\.gl|google/.test(form.p.value)){var v=form.p.value;take(v)}},50)});
+ form.onsubmit=function(ev){ev.preventDefault();var ll=parseLL(form.p.value);if(!ll){alert('Position nicht erkannt. Bitte Koordinaten wie 42.1234, 9.1234 eingeben oder den Standort-Knopf nutzen. Bei Google-Kurzlinks den Namen eintragen und „Über Namen suchen“ tippen.');return}
+  var o=edit||{id:(cat==='camping'?'cmp-':'')+'own-'+Date.now(),cat:cat,added:today()};o.name=form.n.value.trim();o.note=form.t.value.trim();if(form.dataset.url){o.url=form.dataset.url;delete form.dataset.url}o.lat=ll[0];o.lon=ll[1];
   if(!edit)O.push(o);save();form.hidden=true;render(cat)};
  sec._form=function(o){edit=o;form.n.value=o.name;form.p.value=o.lat.toFixed(6)+', '+o.lon.toFixed(6);form.t.value=o.note||'';form.hidden=false;bar.scrollIntoView()};
  render(cat)});
@@ -2020,7 +2040,7 @@ function render(cat){var sec=document.getElementById(cat),wrap=sec.querySelector
  list.forEach(function(o){var c=document.createElement('div');c.className='c own';c.id=o.id;c.dataset.id=o.id;
   c.innerHTML='<h3><span class="k" style="background:'+SYM[cat][1]+'">'+SYM[cat][0]+'</span>'+esc(o.name)+'</h3><div class="m">Eigener Eintrag vom '+esc(o.added)+'</div>'+
    (o.note?'<dl><dt>Notiz</dt><dd>'+esc(o.note)+'</dd></dl>':'')+
-   '<div class="b"><a class="om" href="'+esc(omlink(o))+'">In Organic Maps öffnen</a><a class="gm" href="https://www.google.com/maps/dir/?api=1&amp;destination='+o.lat+','+o.lon+'">Google Maps (online)</a></div>'+
+   '<div class="b"><a class="om" href="'+esc(omlink(o))+'">In Organic Maps öffnen</a><a class="gm" href="'+esc(o.url||('https://www.google.com/maps/dir/?api=1&destination='+o.lat+','+o.lon))+'">Google Maps (online)</a></div>'+
    '<div class="b"><button type="button" class="vis ownv"></button><button type="button" class="gcbtn gm owne" style="font-size:15px">Bearbeiten</button><button type="button" class="gcbtn gm ownd" style="font-size:15px">Löschen</button></div><div class="t">'+o.lat.toFixed(5)+', '+o.lon.toFixed(5)+'</div>';
   wrap.appendChild(c);
   var vb=document.createElement('span');vb.className='vb';c.querySelector('h3').appendChild(vb);
