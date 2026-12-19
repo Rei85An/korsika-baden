@@ -2286,6 +2286,6 @@ v.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
  if(g==='near'){window.korsikaShow('orte');setTimeout(function(){var n=document.getElementById('nearb');if(n)n.click()},60);return}
  window.korsikaShow('infos');var id=g==='reise'?'reise':g;setTimeout(function(){var el=document.getElementById(id);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});window.scrollBy(0,-10)}},60)});
 document.addEventListener('korsika-view',function(e){if(e.detail==='home')render()});
-render();
+render();setTimeout(function(){if(document.body.dataset.view==="home")render()},1500);
 })();
 </script></body></html>
