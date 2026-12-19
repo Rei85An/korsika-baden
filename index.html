@@ -40,7 +40,65 @@ h2{font-size:24px;margin:28px 0 10px;padding-top:8px;border-top:3px solid #0b6f8
 .howto{background:#fff;border-radius:12px;padding:12px 16px;border:1px solid #d7e0df}
 .grp{font:800 20px -apple-system,Helvetica,Arial,sans-serif;margin:22px 0 8px;display:flex;align-items:center;gap:8px}.num{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;background:#1f2a6b;color:#fff;font-size:15px}.grp .top{margin-left:auto;font-size:14px;font-weight:600}.leg{columns:2;column-gap:16px;padding:0;list-style:none;font-size:15px}.leg li{break-inside:avoid;margin:0 0 4px}.leg a{color:#0d1e22;text-decoration:none}@media(max-width:420px){.leg{columns:1}}.kz{font-weight:700;margin:8px 0 6px}dl{margin:6px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:16px}dt{font-weight:700;color:#0b6f86;font-size:14px;padding-top:2px}dd{margin:0}@media(max-width:420px){dl{grid-template-columns:1fr}dt{padding-top:6px}}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 4px}.tabs a i{font-style:normal;margin-right:4px}.tabs a span{display:block;font-size:12px!important;line-height:1.2}.tabs a{min-width:0;text-align:center;padding:7px 3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:10px;background:#fff;border:1px solid #cfdcdb;color:#0d1e22;font-weight:700;text-decoration:none;font-size:15px}.tabs a span{font-weight:500;color:#5b6b6e;font-size:13px}.tabs a.on{background:#0b6f86;color:#fff;border-color:#0b6f86}.tabs a.on span{color:#d6eef3}
 .reg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.reg a{padding:5px 10px;border-radius:8px;background:#eef3f2;color:#0d1e22;text-decoration:none;font-size:14px;font-weight:600}.cath{margin-top:14px}.empty{padding:24px;text-align:center;background:#fff;border-radius:12px;color:#5b6b6e}
-@media screen{body.js .cat{display:none}body.js .cat.on{display:block}}@media print{.tabs{display:none}.cat{break-before:page}.cat:first-of-type{break-before:auto}}details.pub{margin:8px 0}details.pub summary{font-weight:700;color:#0b6f86;cursor:pointer}.vs{margin-left:8px;font-size:12px;font-weight:700;color:#33691e;background:#dcedc8;border-radius:6px;padding:2px 7px;vertical-align:middle}.feat{font-size:20px;letter-spacing:3px;margin:4px 0 2px}.ffil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}.ffil button{font:600 14px -apple-system,Helvetica,Arial,sans-serif;padding:7px 10px;border:1px solid #cfdcdb;border-radius:18px;background:#fff;color:#0d1e22}.ffil button[aria-pressed=true]{background:#0b6f86;color:#fff;border-color:#0b6f86}.lf{font-size:14px;letter-spacing:1px}</style></head><body><header><h1>Korsika</h1><p>Dein Reisebegleiter: Badestellen, Wanderungen, Camping, Strände, Ausflüge, Route, Wetter und Infos. Funktioniert offline.</p></header><main><div class="view" id="v-orte">
+@media screen{body.js .cat{display:none}body.js .cat.on{display:block}}@media print{.tabs{display:none}.cat{break-before:page}.cat:first-of-type{break-before:auto}}details.pub{margin:8px 0}details.pub summary{font-weight:700;color:#0b6f86;cursor:pointer}.vs{margin-left:8px;font-size:12px;font-weight:700;color:#33691e;background:#dcedc8;border-radius:6px;padding:2px 7px;vertical-align:middle}.feat{font-size:20px;letter-spacing:3px;margin:4px 0 2px}.ffil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}.ffil button{font:600 14px -apple-system,Helvetica,Arial,sans-serif;padding:7px 10px;border:1px solid #cfdcdb;border-radius:18px;background:#fff;color:#0d1e22}.ffil button[aria-pressed=true]{background:#0b6f86;color:#fff;border-color:#0b6f86}.lf{font-size:14px;letter-spacing:1px}</style><style>:root{--sand:#f7f2ea;--ink:#23332f;--sea:#2b7a8c;--maquis:#5c7f4a;--terra:#d9643f;--soft:#f1ebe1;--line:#e8dfd1}
+body{background:var(--sand);color:var(--ink)}
+h1,h2,h3,.grp,.hm-ti,.hm-h,.cath,summary{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+header{background:linear-gradient(135deg,#2b7a8c 0%,#3f8a78 55%,#6a9256 100%);border-radius:0 0 26px 26px;padding:20px 18px 22px}
+body[data-view=home] header{display:none}
+main{padding:14px}
+h2{border-top:0;position:relative;padding-top:4px}
+h2:not(.hm-h):not(.cath)::before{content:'';display:block;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--sea),var(--maquis));margin-bottom:10px}
+.cath{border:0}
+.c,.howto,.inf,.near,.rs,.empty{border:0!important;border-radius:20px!important;box-shadow:0 2px 12px rgba(70,55,30,.08)}
+.c{padding:16px}
+.c.done{box-shadow:inset 6px 0 0 #1f9d55,0 2px 12px rgba(70,55,30,.08)!important;background:#eef7ef!important}
+.b a,.gcbtn,.vis,.b button{border-radius:14px!important}
+.om{background:var(--terra)}
+.gm{background:var(--soft);border:0!important;color:var(--ink)}
+.tabs a{border:0;border-radius:16px;box-shadow:0 1px 6px rgba(70,55,30,.08);background:#fff}
+.tabs a.on{background:var(--sea);box-shadow:0 3px 10px rgba(43,122,140,.35)}
+.reg a,nav.reg a{background:#fff;border:0;border-radius:999px;box-shadow:0 1px 4px rgba(70,55,30,.08)}
+.num{background:var(--sea)}
+.k{border-radius:8px}
+.mz{border-radius:22px;box-shadow:0 2px 12px rgba(70,55,30,.1)}
+.bnav{background:rgba(255,252,246,.86)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:0!important;box-shadow:0 -2px 14px rgba(70,55,30,.08);border-radius:22px 22px 0 0}
+.bnav button.on{color:var(--sea)}
+input[type=search],#q{border-radius:14px!important;border:0!important;box-shadow:0 1px 6px rgba(70,55,30,.1)}
+#fo,#nearb{border-radius:14px!important;border:0!important;box-shadow:0 1px 6px rgba(70,55,30,.1)}
+summary{color:var(--sea)}
+/* Startseite */
+#v-home{padding-bottom:10px}
+.hm-hero{position:relative;overflow:hidden;margin:-14px -14px 16px;padding:calc(26px + env(safe-area-inset-top)) 22px 30px;color:#fff;background:linear-gradient(150deg,#21697a 0%,#2f8a8a 45%,#6d9a58 100%);border-radius:0 0 34px 34px}
+.hm-isl{position:absolute;right:-30px;top:-10px;height:135%;opacity:.16;fill:#fff}
+.hm-hi{font-size:17px;opacity:.9}
+.hm-ti{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.5px;margin:2px 0 14px}
+.hm-cd{display:inline-flex;align-items:baseline;gap:8px;background:rgba(255,255,255,.16);border-radius:18px;padding:10px 16px;font-size:16px}
+.hm-cd b{font-size:34px;line-height:1;font-family:ui-rounded,-apple-system,sans-serif}
+.hm-set{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:16px;padding:10px 16px;font:600 16px -apple-system,sans-serif}
+.hm-card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:22px;box-shadow:0 2px 12px rgba(70,55,30,.08);padding:14px 16px;margin:0 0 12px;font:inherit;color:inherit}
+.hm-lbl{font-weight:700;color:var(--sea);font-size:15px;margin-bottom:4px}
+.hm-big{font:700 19px ui-rounded,-apple-system,sans-serif}
+.hm-code{font:800 26px ui-monospace,Menlo,monospace;letter-spacing:2px;margin:4px 0}
+.hm-txt{font-size:15px;color:#4a5a56;margin-top:2px}
+.hm-ferry{background:linear-gradient(135deg,#fff,#eef6f6)}
+.hm-tip{background:linear-gradient(135deg,#fff,#fbf1e6)}
+.hm-h{font-size:22px;margin:18px 2px 10px;padding:0;border:0}
+.hm-cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.hm-cat{position:relative;text-align:left;border:0;border-radius:22px;padding:14px 14px 12px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--ink);font:inherit;box-shadow:0 2px 10px rgba(70,55,30,.06);min-height:104px}
+.hm-cat .hm-ic{font-size:30px;display:block;margin-bottom:4px}
+.hm-cat b{display:block;font:800 18px ui-rounded,-apple-system,sans-serif;color:color-mix(in srgb,var(--c) 75%,#000)}
+.hm-cat small{display:block;font-size:13px;color:#5a6a66;line-height:1.3}
+.hm-cat em{position:absolute;right:12px;top:12px;font-style:normal;font-weight:700;font-size:13px;background:var(--c);color:#fff;border-radius:999px;padding:2px 9px}
+.hm-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.hm-quick button{border:0;background:#fff;border-radius:18px;padding:10px 4px;font-size:24px;box-shadow:0 2px 10px rgba(70,55,30,.06);color:var(--ink)}
+.hm-quick span{display:block;font:600 12px -apple-system,sans-serif;margin-top:2px}
+.hm-ws{display:flex;justify-content:space-between;text-align:center}
+.hm-ws div{flex:1}.hm-ws span{display:block;font-size:24px}.hm-ws b{font-size:17px}.hm-ws small{display:block;font-size:11px;color:#5a6a66}
+.hm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:4px 0}
+.hm-stats div{background:#fff;border-radius:18px;padding:10px 4px;box-shadow:0 2px 10px rgba(70,55,30,.06)}
+.hm-stats b{display:block;font:800 24px ui-rounded,-apple-system,sans-serif;color:var(--sea)}.hm-stats small{font-size:12px;color:#5a6a66}
+.bar{background:var(--sand)!important}
+</style></head><body><header><h1>Korsika</h1><p>Dein Reisebegleiter: Badestellen, Wanderungen, Camping, Strände, Ausflüge, Route, Wetter und Infos. Funktioniert offline.</p></header><main><section class="view" id="v-home"></section><div class="view" id="v-orte">
 <div class="howto"><b>Zeichen:</b> <span class="k" style="background:#e5533a">● Badestelle</span><span class="k" style="background:#9c27b0">▲ Wanderung</span><span class="k" style="background:#2563eb">P Parkplatz</span><span class="k" style="background:#2e7d32">⛺ Camping</span><span class="k" style="background:#0288d1">≋ Strand</span><span class="k" style="background:#ef6c00">★ Ausflug</span><span class="k" style="background:#f2a900">✓ besucht</span><br>
 <span class="t">„(≈)“ = Position ungefähr. Besuchte Stellen in Organic Maps grün färben.</span></div>
 
@@ -2175,7 +2233,7 @@ window.korsikaMapZoom=attach;all();
 var mo=new MutationObserver(function(){all()});mo.observe(document.body,{childList:true,subtree:true});
 })();
 </script><script>(function(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-var V=[['orte','📍','Orte'],['route','🧭','Route'],['wetter','⛅','Wetter'],['infos','📖','Infos']];
+var V=[['home','🏠','Start'],['orte','📍','Orte'],['route','🧭','Route'],['wetter','⛅','Wetter'],['infos','📖','Infos']];
 var nav=document.createElement('nav');nav.className='bnav';
 nav.innerHTML=V.map(function(v){return'<button type="button" data-v="'+v[0]+'"><span>'+v[1]+'</span>'+v[2]+'</button>'}).join('');
 document.body.appendChild(nav);
@@ -2187,7 +2245,47 @@ nav.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!
 window.korsikaShow=show;
 function hc(){var h=location.hash.slice(1);if(h&&document.body.dataset.view!=='orte'&&document.getElementById(decodeURIComponent(h))&&document.getElementById('v-orte').contains(document.getElementById(decodeURIComponent(h))))show('orte',true)}
 window.addEventListener('hashchange',hc);
-var st='orte';try{st=localStorage.getItem('korsika-view')||'orte'}catch(e){}
+var st='home';
 if(location.hash.length>1)st='orte';show(st,true);
+})();
+</script><script>window.KORSIKA_SHAPE="M666,1175L672,1232L663,1252L668,1261L665,1276L671,1276L674,1284L670,1301L673,1307L669,1320L672,1328L669,1332L673,1336L670,1338L668,1357L655,1361L647,1371L650,1379L659,1380L654,1386L658,1390L658,1394L654,1399L657,1404L651,1402L646,1413L637,1409L630,1412L628,1420L633,1423L634,1433L620,1428L608,1435L606,1433L613,1432L599,1422L597,1427L598,1435L585,1441L584,1451L579,1453L583,1454L581,1460L591,1465L607,1445L619,1447L624,1456L645,1453L644,1459L639,1459L633,1473L629,1475L631,1484L625,1491L611,1493L600,1501L600,1505L596,1504L584,1520L575,1518L573,1521L574,1527L578,1527L582,1533L577,1543L570,1549L576,1554L583,1551L585,1555L581,1561L584,1566L576,1579L569,1579L577,1586L572,1588L569,1584L563,1589L563,1594L552,1603L537,1608L537,1615L541,1624L537,1635L531,1637L534,1638L532,1643L537,1645L553,1628L568,1622L563,1631L564,1636L557,1640L546,1655L542,1667L535,1675L534,1683L505,1684L495,1664L482,1665L482,1661L489,1661L477,1662L471,1655L465,1656L470,1650L443,1658L440,1655L442,1651L439,1651L441,1638L452,1630L448,1624L459,1616L462,1609L451,1609L450,1604L444,1607L441,1600L432,1608L423,1605L420,1599L421,1584L430,1573L422,1575L412,1589L402,1593L400,1592L401,1585L399,1580L388,1587L390,1584L384,1582L382,1578L384,1572L373,1575L368,1565L359,1576L351,1565L346,1567L346,1561L341,1558L327,1561L321,1554L317,1560L312,1561L312,1552L308,1543L297,1541L284,1545L283,1542L290,1534L280,1526L264,1532L253,1530L255,1524L264,1516L261,1511L262,1503L257,1509L254,1503L239,1506L232,1501L233,1498L229,1494L214,1493L209,1484L214,1486L225,1477L216,1471L216,1463L210,1465L209,1460L203,1458L213,1453L212,1447L216,1439L216,1433L212,1432L219,1426L216,1422L218,1417L225,1417L227,1408L230,1411L232,1419L238,1420L245,1412L258,1407L261,1402L276,1403L280,1398L283,1380L295,1372L307,1370L309,1367L307,1359L287,1360L281,1354L255,1353L232,1336L228,1340L219,1340L217,1349L210,1351L214,1341L201,1336L211,1318L204,1309L154,1328L151,1324L154,1314L152,1311L127,1306L118,1310L119,1301L129,1297L137,1303L154,1293L169,1276L173,1270L169,1269L166,1260L161,1259L161,1255L156,1255L154,1252L156,1249L162,1246L164,1252L178,1253L179,1245L185,1239L201,1239L204,1225L211,1219L202,1215L196,1206L190,1209L186,1205L214,1200L215,1184L208,1176L212,1171L207,1166L224,1160L225,1154L208,1125L202,1123L195,1127L187,1117L178,1119L179,1134L171,1134L163,1142L139,1141L130,1146L105,1140L79,1155L86,1147L81,1140L86,1126L91,1124L89,1120L92,1115L90,1110L81,1111L78,1103L79,1098L72,1097L73,1090L68,1088L68,1086L85,1078L110,1082L121,1073L126,1062L124,1056L118,1058L115,1051L119,1038L137,1024L161,1020L167,1015L166,1008L179,1009L183,999L176,985L162,986L163,981L159,968L152,962L156,955L149,944L149,938L140,935L134,945L123,944L118,949L117,941L109,929L92,927L83,915L59,921L70,906L63,898L54,898L44,904L45,899L57,895L69,882L66,879L45,878L49,872L63,871L64,868L58,861L60,844L50,845L52,837L57,836L50,830L55,822L46,818L38,823L29,813L34,810L42,814L54,811L60,805L69,805L81,797L86,798L87,795L93,798L103,797L107,792L139,787L143,782L139,768L129,766L132,761L128,759L129,756L124,755L119,748L105,750L102,746L96,745L95,738L80,743L75,741L77,738L73,731L95,718L96,711L87,709L85,700L84,704L74,697L67,698L61,702L54,712L43,718L40,717L44,705L40,707L38,704L43,690L41,685L32,683L35,671L40,679L51,681L58,676L54,669L57,667L62,668L64,665L70,668L80,664L80,656L76,653L83,647L75,641L81,639L79,634L89,633L91,628L105,632L108,637L116,633L121,616L110,608L125,605L126,600L122,593L133,582L130,574L111,576L123,554L123,536L129,531L135,535L145,529L145,524L148,523L153,527L163,525L159,519L161,516L156,514L165,505L161,501L165,493L160,486L162,479L153,480L158,476L155,473L168,466L166,473L170,476L168,477L168,488L190,479L195,480L190,486L193,491L209,493L226,479L226,472L221,467L231,458L225,447L243,444L247,449L260,438L263,442L273,442L284,425L281,421L305,421L313,411L322,411L324,408L320,405L324,406L325,408L323,412L326,415L331,416L343,416L360,409L368,410L373,406L382,409L392,397L401,397L415,390L417,385L412,381L415,378L411,369L416,367L413,355L423,358L434,344L432,341L435,335L445,334L450,325L459,325L463,318L471,321L477,316L481,319L492,313L518,325L535,314L544,330L562,332L559,344L564,350L571,348L571,354L579,361L578,366L584,376L591,375L594,372L594,367L604,361L611,353L610,333L619,327L619,324L626,317L627,307L621,286L625,280L623,276L624,252L601,216L615,197L618,186L623,184L615,176L614,160L609,156L609,153L634,134L636,127L639,125L630,121L637,105L629,97L627,92L631,89L627,86L631,82L624,70L627,64L623,57L636,43L650,45L655,40L674,44L683,38L689,41L691,47L698,49L700,57L715,64L713,71L708,77L711,84L707,84L706,88L710,99L719,114L716,118L722,126L719,145L723,150L722,164L726,170L722,176L728,183L731,199L727,213L732,217L737,244L736,256L717,289L719,297L713,309L709,346L705,354L707,357L702,364L702,376L714,410L756,471L766,502L768,527L764,561L772,590L774,621L766,678L770,706L786,768L781,817L786,853L782,889L783,927L779,946L764,964L710,1049L692,1069L678,1094L678,1135L669,1153L666,1175Z";</script><script>(function(){
+var v=document.getElementById('v-home');if(!v)return;
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lj(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
+var WI={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',80:'🌦️',81:'🌧️',82:'🌧️',95:'⛈️',96:'⛈️',99:'⛈️'};
+var WL=[['Bastia',0],['Calvi',3],['Ajaccio',5],['Porto-Vecchio',8],['Corte',11]];
+var CAT=[['baden','🏞️','Baden','Gumpen & Wasserfälle','#2f8f9d'],['strand','🏖️','Strand','Buchten & Sand','#3a9ad9'],['wandern','🥾','Wandern','Touren mit Kindern','#8a5cb8'],['camping','⛺','Camping','Plätze & Bewertungen','#4f8a3c'],['ausflug','🏛️','Ausflug','Für Regentage','#d97a2b'],['geocaching','📦','Caches','Eure Geocaches','#02874d']];
+function hello(){var h=new Date().getHours();return h<11?'Guten Morgen':h<17?'Hallo':h<22?'Guten Abend':'Gute Nacht'}
+function cd(R){if(!R.von)return null;var d=new Date(R.von+'T00:00'),n=new Date();n.setHours(0,0,0,0);var x=Math.round((d-n)/864e5);
+ if(x>1)return['noch','<b>'+x+'</b>','Tage bis Korsika'];if(x===1)return['','<b>Morgen</b>','geht es los'];if(x===0)return['','<b>Heute</b>','geht es los'];
+ if(R.bis){var y=Math.round((new Date(R.bis+'T00:00')-n)/864e5);if(y>=0)return['Urlaubstag','<b>'+(1-x)+'</b>','noch '+y+' Tage'];}return null}
+function cnt(c){var s=document.querySelector('#tabs a[data-cat='+c+'] span');return s?s.textContent.trim():''}
+function nextFerry(R){var n=new Date();n.setHours(0,0,0,0);var L=[['hin','Hinfahrt'],['rueck','Rückfahrt']].map(function(x){var f=R[x[0]]||{};return{k:x[1],f:f,d:f.datum?new Date(f.datum+'T00:00'):null}}).filter(function(x){return x.f.code||x.f.datum});
+ var up=L.filter(function(x){return!x.d||x.d>=n});return up[0]||null}
+function tip(){var all=[].slice.call(document.querySelectorAll('#v-orte section.cat .c[data-id]')).filter(function(c){return!/^(gc:|own)/.test(c.dataset.id)&&(c.dataset.feat||'')!=='parken'&&c.querySelector('.kz')});if(!all.length)return null;
+ var d=new Date(),i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length;return all[i]}
+function render(){var R=lj('korsika-reise-v1',{}),V=lj('korsika-besucht-v1',{}),c=cd(R),f=nextFerry(R),W=lj('korsika-wetter-v1',null),t=tip();
+ var vis=Object.keys(V).filter(function(k){return k.indexOf('gc:')!==0}).length,gcf=Object.keys(V).filter(function(k){return k.indexOf('gc:')===0}).length;
+ var h='<div class="hm-hero"><svg class="hm-isl" viewBox="-20 -20 856 1760" aria-hidden="true"><path d="'+window.KORSIKA_SHAPE+'"/></svg><div class="hm-hi">'+hello()+'!</div><div class="hm-ti">Korsika</div>'+
+  (c?'<div class="hm-cd"><span>'+c[0]+'</span>'+c[1]+'<span>'+c[2]+'</span></div>':'<button type="button" class="hm-set" data-go="reise">Reisedaten eintragen ›</button>')+'</div>';
+ if(f){var ff=f.f;h+='<button type="button" class="hm-card hm-ferry" data-go="reise"><div class="hm-lbl">⛴️ '+f.k+(ff.datum?' · '+esc(new Date(ff.datum+'T00:00').toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})):'')+(ff.abfahrt?' · '+esc(ff.abfahrt):'')+'</div>'+(ff.strecke?'<div class="hm-big">'+esc(ff.strecke)+'</div>':'')+(ff.code?'<div class="hm-code">'+esc(ff.code)+'</div>':'')+(ff.checkin?'<div class="t">Check-in bis '+esc(ff.checkin)+'</div>':'')+'</button>'}
+ h+='<h2 class="hm-h">Entdecken</h2><div class="hm-cats">'+CAT.map(function(x){return'<button type="button" class="hm-cat" data-cat="'+x[0]+'" style="--c:'+x[4]+'"><span class="hm-ic">'+x[1]+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small><em>'+cnt(x[0])+'</em></button>'}).join('')+'</div>';
+ h+='<div class="hm-quick"><button type="button" data-go="near">📍<span>In der Nähe</span></button><button type="button" data-go="route">🧭<span>Route</span></button><button type="button" data-go="pack">🎒<span>Packliste</span></button><button type="button" data-go="sync">🔄<span>Teilen</span></button></div>';
+ if(W&&W.data&&W.data.list){var ws=WL.map(function(x){var d=W.data.list[x[1]];if(!d||!d.current)return'';return'<div><span>'+(WI[d.current.weather_code]||'🌡️')+'</span><b>'+Math.round(d.current.temperature_2m)+'°</b><small>'+x[0]+'</small></div>'}).join('');
+  if(ws)h+='<button type="button" class="hm-card hm-wx" data-go="wetter"><div class="hm-lbl">⛅ Wetter <span class="t">Stand '+new Date(W.ts).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+'</span></div><div class="hm-ws">'+ws+'</div></button>'}
+ else h+='<button type="button" class="hm-card" data-go="wetter"><div class="hm-lbl">⛅ Wetter auf Korsika ansehen ›</div></button>';
+ if(t){var nm=t.querySelector('h3');var name='';[].slice.call(nm.childNodes).forEach(function(x){if(x.nodeType===3)name+=x.textContent});h+='<button type="button" class="hm-card hm-tip" data-id="'+esc(t.dataset.id)+'"><div class="hm-lbl">✨ Tipp des Tages</div><div class="hm-big">'+esc(name.trim())+'</div><div class="hm-txt">'+esc(t.querySelector('.kz').textContent)+'</div></button>'}
+ h+='<div class="hm-stats"><div><b>'+vis+'</b><small>Orte besucht</small></div><div><b>'+gcf+'</b><small>Caches gefunden</small></div><div><b>'+(lj('korsika-route-v1',[]).length)+'</b><small>Stopps auf der Route</small></div></div>';
+ v.innerHTML=h}
+function goCat(c){window.korsikaShow('orte');location.hash='#'+c;setTimeout(function(){var t=document.getElementById('tabs');if(t)t.scrollIntoView({block:'start'});window.scrollBy(0,-8)},60)}
+v.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cat)return goCat(b.dataset.cat);
+ if(b.dataset.id){var card=document.querySelector('.c[data-id="'+b.dataset.id+'"]');var sec=card&&card.closest('section.cat');if(sec){window.korsikaShow('orte');location.hash='#'+sec.id;setTimeout(function(){card.scrollIntoView({block:'start'});window.scrollBy(0,-90)},80)}return}
+ var g=b.dataset.go;if(!g)return;
+ if(g==='wetter'||g==='route')return window.korsikaShow(g);
+ if(g==='near'){window.korsikaShow('orte');setTimeout(function(){var n=document.getElementById('nearb');if(n)n.click()},60);return}
+ window.korsikaShow('infos');var id=g==='reise'?'reise':g;setTimeout(function(){var el=document.getElementById(id);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'});window.scrollBy(0,-10)}},60)});
+document.addEventListener('korsika-view',function(e){if(e.detail==='home')render()});
+render();
 })();
 </script></body></html>
