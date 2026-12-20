@@ -1,4 +1,4 @@
-const C='korsika-0b62b0938f';const F=['./','index.html','relief.jpg','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='korsika-ff2adf1b71';const F=['./','index.html','relief.jpg','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
